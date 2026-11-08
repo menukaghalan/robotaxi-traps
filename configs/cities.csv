@@ -1,0 +1,51 @@
+city,state,latitude,longitude,download_radius_m,study_radius_m,download_date,osmnx_version,center_source
+Boston,MA,42.3601,-71.0589,4000,3000,2026-11-06,2.1.1,
+Chicago,IL,41.88385,-87.63195,4000,3000,2026-11-06,2.1.1,https://mapcarta.com/22120518
+Phoenix,AZ,33.44879,-112.0771,4000,3000,2026-11-06,2.1.1,https://mapcarta.com/28563932
+Pittsburgh,PA,40.4387866,-79.9968239,4000,3000,2026-11-06,2.1.1,https://www.pittsburghpa.gov/City-Government/The-Mayor/City-County-Building
+San Francisco,CA,37.7792929,-122.4192601,4000,3000,2026-11-06,2.1.1,https://www.sf.gov/departments--controllers-office
+Philadelphia,PA,39.9523995,-75.1629893,4000,3000,2026-11-06,2.1.1,https://votes.phila.gov/about-us/contact-us/
+Baltimore,MD,39.2908833,-76.6107116,4000,3000,2026-11-06,2.1.1,https://mapcarta.com/21041250/Map
+Providence,RI,41.8240345,-71.4129047,4000,3000,2026-11-06,2.1.1,https://www.providenceri.gov/contact/
+New Haven,CT,41.307378,-72.9243304,4000,3000,2026-11-06,2.1.1,https://www.newhavenct.gov/government/office-of-the-mayor
+Hartford,CT,41.762554,-72.6734607,4000,3000,2026-11-06,2.1.1,https://www.hartfordct.gov/Residents/Venues/Hartford-City-Hall
+Richmond,VA,37.5409883,-77.4329612,4000,3000,2026-11-06,2.1.1,https://rva.gov/public-works/visiting-city-hall
+Savannah,GA,32.0811415,-81.091113,4000,3000,2026-11-06,2.1.1,https://www.savannahga.gov/facilities/facility/details/City-Hall-242
+Charleston,SC,32.7767305,-79.930806,4000,3000,2026-11-06,2.1.1,https://charleston-sc.gov/163/Clerk-of-Council
+New Orleans,LA,29.9521316,-90.0772919,4000,3000,2026-11-06,2.1.1,https://nola.gov/contact-us/
+Portland,ME,43.6592404,-70.2573592,4000,3000,2026-11-06,2.1.1,https://www.portlandmaine.gov/staff-directory
+Wilmington,DE,39.7428551,-75.5468657,4000,3000,2026-11-06,2.1.1,https://www.wilmingtonde.gov/government/
+Albany,NY,42.6517563,-73.7545035,4000,3000,2026-11-06,2.1.1,https://www.albanyny.gov/519/City-Hall
+New York,NY,40.71274,-74.00601,4000,3000,2026-11-06,2.1.1,https://mapcarta.com/22011942
+Minneapolis,MN,44.9773,-93.2654,4000,3000,2026-11-06,2.1.1,https://mapcarta.com/26773354
+Indianapolis,IN,39.7679704,-86.1535362,4000,3000,2026-11-06,2.1.1,https://vote.indy.gov/location/indianapolis-city-county-building/
+Columbus,OH,39.962085,-83.00258,4000,3000,2026-11-06,2.1.1,https://www.columbus.gov/Government
+Detroit,MI,42.329005,-83.044521,4000,3000,2026-11-06,2.1.1,https://detroitmi.gov/node/756
+Cleveland,OH,41.5051067,-81.6936526,4000,3000,2026-11-06,2.1.1,https://www.clevelandohio.gov/contact
+Buffalo,NY,42.8867082,-78.879256,4000,3000,2026-11-06,2.1.1,https://www.buffalony.gov/276/City-Clerk
+Rochester,NY,43.157006,-77.6148973,4000,3000,2026-11-06,2.1.1,https://www.cityofrochester.gov/locations/rochester-city-hall
+Milwaukee,WI,43.0417052,-87.9097516,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/66709384
+Salt Lake City,UT,40.7595344,-111.8867969,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/33155164
+Dallas,TX,32.7762714,-96.7969417,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/27129838
+Houston,TX,29.760179,-95.3693747,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/54358731
+Austin,TX,30.2648103,-97.7472145,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/204413180
+San Antonio,TX,29.4245815,-98.4951255,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/78601538
+Fort Worth,TX,32.7529245,-97.3434829,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/178742735
+Orlando,FL,28.5375894,-81.3796974,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/556676177
+Tampa,FL,27.9476587,-82.4572373,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/146191766
+Jacksonville,FL,30.3300645,-81.6590554,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/326826326
+Raleigh,NC,35.7787272,-78.6429926,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/47663108
+Seattle,WA,47.6038904,-122.3300986,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/111557287
+Portland,OR,45.5150147,-122.6791133,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/141453089
+Cincinnati,OH,39.1041652,-84.5200151,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/relation/19839330
+Oakland,CA,37.8053194,-122.2725813,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/36977855
+Tacoma,WA,47.2558102,-122.4417274,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/587641646
+Honolulu,HI,21.3052679,-157.8570082,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/61956010
+Asheville,NC,35.5954728,-82.5484303,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/380236113
+Duluth,MN,46.7838565,-92.1052761,4000,3000,2026-11-06,2.1.1,https://www.openstreetmap.org/way/167029776
+Omaha,NE,41.2569361,-95.9405804,4000,3000,2026-11-06,2.1.1,https://onebiz.cityofomaha.org/contact-us
+Lincoln,NE,40.8088691,-96.7077269,4000,3000,2026-11-06,2.1.1,https://www.lincoln.ne.gov/City/Contact-Us
+Las Vegas,NV,36.1672954,-115.1484965,4000,3000,2026-11-06,2.1.1,https://www.lasvegasnevada.gov/Residents/Parks-Facilities/City-Hall
+Charlotte,NC,35.2212556,-80.8395948,4000,3000,2026-11-07,2.1.1,https://www.charlottenc.gov/City-Government/Contact-Us
+Chattanooga,TN,35.043412,-85.307774,4000,3000,2026-11-07,2.1.1,https://register.chattanooga.gov/government/mayors-office
+San Diego,CA,32.7174385,-117.1633851,4000,3000,2026-11-07,2.1.1,https://www.sandiego.gov/contact
