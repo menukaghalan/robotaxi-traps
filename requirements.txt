@@ -1,0 +1,7 @@
+numpy
+scipy
+pandas
+pyarrow
+matplotlib
+networkx   # tests only: reference answer for our PageRank
+pytest
