@@ -16,12 +16,13 @@ Update rule (dangling="teleport", the default):
 
 A dead end (dangling node) has nowhere to send its rank, so in "teleport" mode
 its rank is spread by the teleport distribution, exactly like a random jump.
-That is the right model for road graphs, whose dead ends are mostly the
-artificial cut at the edge of the downloaded map.
+This is the standard textbook fix, and it matches NetworkX.
 
-Other dangling modes, used to demonstrate the Chapter 5 problems:
+Other dangling modes:
     "leak"  dead-end rank disappears (MMDS's dead-end problem: total rank < 1)
-    "self"  dead ends get a self-loop, which turns each one into a tiny spider trap
+    "self"  dead ends get a self-loop, which turns each one into a tiny spider trap.
+            Real-city runs use this (src/city_pagerank.py): a car at a dead end
+            stays there, it does not jump elsewhere in the city.
 """
 from __future__ import annotations
 

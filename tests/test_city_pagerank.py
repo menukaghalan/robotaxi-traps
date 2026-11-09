@@ -44,3 +44,13 @@ def test_runner_finds_the_trap():
     assert amp.loc[trap].min() > amp.drop(trap).max()
     s = summarise(df, "grid")
     assert s["hard_traps"] == 3 and s["nodes_study"] < s["nodes_total"]
+
+
+def test_dead_ends_are_self_loops_by_default():
+    nodes, edges, _ = grid_city()
+    stub = pd.DataFrame({"osmid": [7], "x": [LON0 + 0.002], "y": [LAT0 + 0.0015]})
+    extra = pd.DataFrame({"u": [nodes["osmid"].iloc[200]], "v": [7], "key": 0, "length": 100.0, "oneway": True})
+    nodes, edges = pd.concat([nodes, stub]), pd.concat([edges, extra], ignore_index=True)
+    amp = analyse_city(nodes, edges, LON0, LAT0, radius_m=600).set_index("osmid")["amplification"]
+    alt = analyse_city(nodes, edges, LON0, LAT0, radius_m=600, dangling="teleport").set_index("osmid")["amplification"]
+    assert amp.loc[7] > 1 and alt.loc[7] < 1
