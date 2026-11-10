@@ -97,10 +97,6 @@ def test_directed_never_shorter_than_undirected():
     assert np.all(finite >= 1 - 1e-12)
 
 
-@pytest.mark.skipif(
-    not (ROOT / "data" / "pagerank" / "boston.parquet").exists() or not (ROOT / "data" / "parquet").exists(),
-    reason="Boston data not available",
-)
 def test_isolated_node_is_inf_not_nan():
     # 0 <-> 1, node 2 has no streets at all; exit = 0
     # inf / inf would be NaN ("skipped"); it must be inf ("cannot leave")
@@ -122,6 +118,10 @@ def test_no_exits_warns():
     assert np.isinf(out["escape_ratio"]).all()
 
 
+@pytest.mark.skipif(
+    not (ROOT / "data" / "pagerank" / "boston.parquet").exists() or not (ROOT / "data" / "parquet").exists(),
+    reason="Boston data not available",
+)
 def test_boston_sanity(monkeypatch):
     from escape import run_city
 
