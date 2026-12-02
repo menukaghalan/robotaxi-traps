@@ -1,0 +1,51 @@
+city,state,city_type,pilot
+Boston,MA,Historic/mixed,True
+Philadelphia,PA,Historic/mixed,False
+Baltimore,MD,Historic/mixed,False
+Providence,RI,Historic/mixed,False
+New Haven,CT,Historic/mixed,False
+Hartford,CT,Historic/mixed,False
+Richmond,VA,Historic/mixed,False
+Savannah,GA,Historic/mixed,False
+Charleston,SC,Historic/mixed,False
+New Orleans,LA,Historic/mixed,False
+Portland,ME,Historic/mixed,False
+Wilmington,DE,Historic/mixed,False
+Albany,NY,Historic/mixed,False
+Chicago,IL,Grid-dominated,True
+New York,NY,Grid-dominated,False
+Minneapolis,MN,Grid-dominated,False
+Indianapolis,IN,Grid-dominated,False
+Columbus,OH,Grid-dominated,False
+Detroit,MI,Grid-dominated,False
+Cleveland,OH,Grid-dominated,False
+Buffalo,NY,Grid-dominated,False
+Rochester,NY,Grid-dominated,False
+Milwaukee,WI,Grid-dominated,False
+Omaha,NE,Grid-dominated,False
+Lincoln,NE,Grid-dominated,False
+Salt Lake City,UT,Grid-dominated,False
+Phoenix,AZ,Car-oriented/Sun Belt,True
+Dallas,TX,Car-oriented/Sun Belt,False
+Houston,TX,Car-oriented/Sun Belt,False
+Austin,TX,Car-oriented/Sun Belt,False
+San Antonio,TX,Car-oriented/Sun Belt,False
+Fort Worth,TX,Car-oriented/Sun Belt,False
+Las Vegas,NV,Car-oriented/Sun Belt,False
+Orlando,FL,Car-oriented/Sun Belt,False
+Tampa,FL,Car-oriented/Sun Belt,False
+Jacksonville,FL,Car-oriented/Sun Belt,False
+Charlotte,NC,Car-oriented/Sun Belt,False
+Raleigh,NC,Car-oriented/Sun Belt,False
+San Francisco,CA,Terrain/water,True
+Pittsburgh,PA,Terrain/water,True
+Seattle,WA,Terrain/water,False
+Portland,OR,Terrain/water,False
+Cincinnati,OH,Terrain/water,False
+San Diego,CA,Terrain/water,False
+Oakland,CA,Terrain/water,False
+Tacoma,WA,Terrain/water,False
+Honolulu,HI,Terrain/water,False
+Chattanooga,TN,Terrain/water,False
+Asheville,NC,Terrain/water,False
+Duluth,MN,Terrain/water,False
