@@ -1,0 +1,5 @@
+city_type,cities,avg_nodes,avg_edges,avg_oneway_pct,avg_directed_length_km
+Car-oriented/Sun Belt,12,2070.0,5389.67,20.64,638.38
+Grid-dominated,13,1709.0,4349.85,26.03,531.13
+Historic/mixed,13,2071.08,4940.69,32.04,520.55
+Terrain/water,12,1905.92,4877.83,20.58,562.58
