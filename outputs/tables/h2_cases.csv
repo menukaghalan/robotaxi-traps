@@ -1,0 +1,203 @@
+stem,case_id,city,end_type,hard_trap_nodes,enterable,has_sink,best_pct_A,best_pct_out,flagged_by_A_top1pct,flagged_by_out_degree_top1pct
+albany_ny,1,"Albany, NY",closed loop,2,True,True,1.0,0.9082,True,False
+albany_ny,2,"Albany, NY",closed loop,2,False,False,0.7389,0.9082,False,False
+albany_ny,3,"Albany, NY",dead end,2,True,False,0.1449,0.9082,False,False
+albany_ny,4,"Albany, NY",dead end,1,True,False,0.0685,0.7083,False,False
+austin_tx,1,"Austin, TX",dead end,2,True,True,1.0,0.9993,True,True
+austin_tx,2,"Austin, TX",dead end,3,True,False,0.0929,0.9295,False,False
+austin_tx,3,"Austin, TX",dead end,1,True,True,0.9995,0.9993,True,True
+austin_tx,4,"Austin, TX",dead end,1,True,True,0.999,0.9993,True,True
+austin_tx,5,"Austin, TX",dead end,1,True,False,0.1099,0.9295,False,False
+austin_tx,6,"Austin, TX",dead end,1,True,True,0.9985,0.9993,True,True
+baltimore,1,"Baltimore, MD",dead end,1,True,True,0.9992,0.9981,True,True
+baltimore,2,"Baltimore, MD",dead end,1,True,True,0.9985,0.9981,True,True
+baltimore,3,"Baltimore, MD",dead end,1,True,True,0.997,0.9981,True,True
+baltimore,4,"Baltimore, MD",dead end,1,True,True,0.9954,0.9981,True,True
+baltimore,5,"Baltimore, MD",dead end,1,True,True,1.0,0.9981,True,True
+baltimore,6,"Baltimore, MD",dead end,1,True,True,0.9977,0.9981,True,True
+baltimore,7,"Baltimore, MD",closed loop,2,False,False,0.7356,0.9332,False,False
+baltimore,8,"Baltimore, MD",dead end,1,True,True,0.9981,0.9981,True,True
+baltimore,9,"Baltimore, MD",closed loop,2,True,True,0.9973,0.9332,True,False
+baltimore,10,"Baltimore, MD",dead end,1,True,True,0.9989,0.9981,True,True
+baltimore,11,"Baltimore, MD",dead end,1,True,True,0.9966,0.9981,True,True
+baltimore,12,"Baltimore, MD",dead end,1,True,False,0.1812,0.9332,False,False
+baltimore,13,"Baltimore, MD",dead end,1,True,False,0.0171,0.9332,False,False
+baltimore,14,"Baltimore, MD",dead end,1,True,True,0.9996,0.9981,True,True
+baltimore,15,"Baltimore, MD",dead end,1,True,True,0.9958,0.9981,True,True
+baltimore,16,"Baltimore, MD",dead end,1,True,False,0.1915,0.9332,False,False
+boston,1,"Boston, MA",closed loop,2,True,True,0.9992,0.8836,True,False
+boston,2,"Boston, MA",dead end,1,False,False,0.8659,0.9994,False,True
+boston,3,"Boston, MA",dead end,10,True,True,1.0,0.9994,True,True
+boston,4,"Boston, MA",dead end,1,True,True,0.9985,0.9994,True,True
+boston,5,"Boston, MA",dead end,1,True,False,0.3989,0.8836,False,False
+buffalo_ny,1,"Buffalo, NY",dead end,2,True,True,1.0,1.0,True,True
+charlotte_nc,1,"Charlotte, NC",dead end,1,True,True,0.999,0.9995,True,True
+charlotte_nc,2,"Charlotte, NC",dead end,1,True,True,1.0,0.9995,True,True
+charlotte_nc,3,"Charlotte, NC",closed loop,2,False,False,0.7019,0.9202,False,False
+charlotte_nc,4,"Charlotte, NC",dead end,2,True,False,0.0543,0.9202,False,False
+charlotte_nc,5,"Charlotte, NC",closed loop,2,False,False,0.7019,0.9202,False,False
+charlotte_nc,6,"Charlotte, NC",closed loop,1,False,False,0.7019,0.9202,False,False
+charlotte_nc,7,"Charlotte, NC",dead end,1,True,True,0.9995,0.9995,True,True
+chattanooga_tn,1,"Chattanooga, TN",dead end,2,True,True,1.0,1.0,True,True
+chattanooga_tn,2,"Chattanooga, TN",closed loop,2,False,False,0.6575,0.9287,False,False
+chattanooga_tn,3,"Chattanooga, TN",closed loop,2,False,False,0.6575,0.9287,False,False
+chattanooga_tn,4,"Chattanooga, TN",closed loop,2,False,False,0.6575,0.9287,False,False
+chattanooga_tn,5,"Chattanooga, TN",dead end,1,True,False,0.0609,0.9287,False,False
+chicago,1,"Chicago, IL",closed loop,2,False,False,0.7558,0.9253,False,False
+chicago,2,"Chicago, IL",dead end,1,True,True,0.9995,0.9992,True,True
+chicago,3,"Chicago, IL",dead end,1,True,True,0.9989,0.9992,True,True
+chicago,4,"Chicago, IL",dead end,1,True,True,1.0,0.9992,True,True
+chicago,5,"Chicago, IL",dead end,1,True,True,0.9984,0.9992,True,True
+cincinnati_oh,1,"Cincinnati, OH",dead end,1,True,True,0.9995,0.9997,True,True
+cincinnati_oh,2,"Cincinnati, OH",dead end,1,True,True,1.0,0.9997,True,True
+cincinnati_oh,3,"Cincinnati, OH",closed loop,2,False,False,0.7523,0.8923,False,False
+cleveland_oh,1,"Cleveland, OH",dead end,1,True,True,0.9967,0.9983,True,True
+cleveland_oh,2,"Cleveland, OH",closed loop,2,False,False,0.8322,0.9081,False,False
+cleveland_oh,3,"Cleveland, OH",dead end,1,True,True,0.9978,0.9983,True,True
+cleveland_oh,4,"Cleveland, OH",closed loop,2,False,False,0.8322,0.9081,False,False
+cleveland_oh,5,"Cleveland, OH",dead end,1,True,True,0.9989,0.9983,True,True
+cleveland_oh,6,"Cleveland, OH",dead end,1,True,True,1.0,0.9983,True,True
+cleveland_oh,7,"Cleveland, OH",closed loop,1,False,False,0.7697,0.9081,False,False
+columbus_oh,1,"Columbus, OH",dead end,5,True,True,1.0,0.9994,True,True
+columbus_oh,2,"Columbus, OH",dead end,1,True,True,0.9988,0.9994,True,True
+columbus_oh,3,"Columbus, OH",dead end,1,True,True,0.9994,0.9994,True,True
+dallas_tx,1,"Dallas, TX",dead end,1,True,True,0.9991,0.9996,True,True
+dallas_tx,2,"Dallas, TX",dead end,1,True,True,0.9996,0.9996,True,True
+dallas_tx,3,"Dallas, TX",dead end,1,True,True,1.0,0.9996,True,True
+duluth_mn,1,"Duluth, MN",closed loop,3,True,True,1.0,0.9116,True,False
+fort_worth_tx,1,"Fort Worth, TX",dead end,2,True,False,0.0563,0.9259,False,False
+fort_worth_tx,2,"Fort Worth, TX",dead end,1,True,True,1.0,0.9992,True,True
+fort_worth_tx,3,"Fort Worth, TX",dead end,2,True,False,0.0164,0.9259,False,False
+fort_worth_tx,4,"Fort Worth, TX",dead end,1,True,True,0.9989,0.9992,True,True
+fort_worth_tx,5,"Fort Worth, TX",dead end,1,True,True,0.9995,0.9992,True,True
+fort_worth_tx,6,"Fort Worth, TX",dead end,1,True,True,0.9984,0.9992,True,True
+fort_worth_tx,7,"Fort Worth, TX",dead end,1,True,False,0.0634,0.9259,False,False
+fort_worth_tx,8,"Fort Worth, TX",closed loop,2,False,False,0.7089,0.9259,False,False
+hartford,1,"Hartford, CT",dead end,4,True,False,0.1032,0.9299,False,False
+hartford,2,"Hartford, CT",dead end,1,True,False,0.061,0.7154,False,False
+honolulu_hi,1,"Honolulu, HI",closed loop,2,False,False,0.6247,0.874,False,False
+honolulu_hi,2,"Honolulu, HI",dead end,1,True,True,0.9986,0.9993,True,True
+honolulu_hi,3,"Honolulu, HI",dead end,1,True,True,0.9993,0.9993,True,True
+honolulu_hi,4,"Honolulu, HI",dead end,1,True,True,1.0,0.9993,True,True
+houston_tx,1,"Houston, TX",dead end,1,True,True,0.9993,0.9995,True,True
+houston_tx,2,"Houston, TX",dead end,1,True,True,1.0,0.9995,True,True
+houston_tx,3,"Houston, TX",closed loop,2,False,False,0.7098,0.9359,False,False
+houston_tx,4,"Houston, TX",dead end,1,True,True,0.9989,0.9995,True,True
+houston_tx,5,"Houston, TX",dead end,1,True,True,0.9996,0.9995,True,True
+houston_tx,6,"Houston, TX",dead end,1,True,False,0.0099,0.9359,False,False
+houston_tx,7,"Houston, TX",dead end,1,True,False,0.0645,0.9359,False,False
+indianapolis_in,1,"Indianapolis, IN",closed loop,2,False,False,0.7482,0.9243,False,False
+indianapolis_in,2,"Indianapolis, IN",dead end,1,True,True,0.9995,0.9997,True,True
+indianapolis_in,3,"Indianapolis, IN",closed loop,2,False,False,0.7482,0.9243,False,False
+indianapolis_in,4,"Indianapolis, IN",dead end,1,True,True,1.0,0.9997,True,True
+indianapolis_in,5,"Indianapolis, IN",closed loop,2,False,False,0.7482,0.9243,False,False
+jacksonville_fl,1,"Jacksonville, FL",dead end,3,True,True,1.0,1.0,True,True
+jacksonville_fl,2,"Jacksonville, FL",dead end,3,True,False,0.0514,0.9152,False,False
+jacksonville_fl,3,"Jacksonville, FL",dead end,1,True,False,0.0778,0.9152,False,False
+las_vegas_nv,1,"Las Vegas, NV",dead end,1,True,True,0.9981,0.9991,True,True
+las_vegas_nv,2,"Las Vegas, NV",dead end,1,True,True,0.9986,0.9991,True,True
+las_vegas_nv,3,"Las Vegas, NV",dead end,1,True,True,0.9991,0.9991,True,True
+las_vegas_nv,4,"Las Vegas, NV",dead end,3,True,False,0.2308,0.9258,False,False
+las_vegas_nv,5,"Las Vegas, NV",dead end,1,True,True,1.0,0.9991,True,True
+las_vegas_nv,6,"Las Vegas, NV",dead end,1,True,True,0.9995,0.9991,True,True
+las_vegas_nv,7,"Las Vegas, NV",dead end,1,True,False,0.0726,0.9258,False,False
+lincoln_ne,1,"Lincoln, NE",closed loop,3,False,False,0.6368,0.9389,False,False
+milwaukee_wi,1,"Milwaukee, WI",dead end,1,True,True,1.0,0.9997,True,True
+milwaukee_wi,2,"Milwaukee, WI",dead end,4,True,False,0.0728,0.9419,False,False
+milwaukee_wi,3,"Milwaukee, WI",dead end,1,True,True,0.9994,0.9997,True,True
+milwaukee_wi,4,"Milwaukee, WI",closed loop,3,False,False,0.7441,0.9419,False,False
+minneapolis_mn,1,"Minneapolis, MN",dead end,1,True,True,0.9984,0.9986,True,True
+minneapolis_mn,2,"Minneapolis, MN",dead end,1,False,False,0.9262,0.9986,False,True
+minneapolis_mn,3,"Minneapolis, MN",dead end,1,True,True,0.9989,0.9986,True,True
+minneapolis_mn,4,"Minneapolis, MN",dead end,1,False,False,0.8594,0.9986,False,True
+minneapolis_mn,5,"Minneapolis, MN",dead end,1,True,False,0.0581,0.9338,False,False
+minneapolis_mn,6,"Minneapolis, MN",dead end,1,True,True,0.9995,0.9986,True,True
+minneapolis_mn,7,"Minneapolis, MN",dead end,1,True,True,1.0,0.9986,True,True
+minneapolis_mn,8,"Minneapolis, MN",dead end,1,True,False,0.3241,0.722,False,False
+new_haven,1,"New Haven, CT",dead end,1,True,True,1.0,1.0,True,True
+new_orleans,1,"New Orleans, LA",closed loop,2,False,False,0.6497,0.9587,False,False
+new_orleans,2,"New Orleans, LA",dead end,1,True,True,1.0,0.9998,True,True
+new_orleans,3,"New Orleans, LA",dead end,1,True,True,0.9997,0.9998,True,True
+new_york_ny,1,"New York, NY",dead end,2,True,False,0.2562,0.9121,False,False
+oakland_ca,1,"Oakland, CA",dead end,2,True,False,0.0405,0.9364,False,False
+oakland_ca,2,"Oakland, CA",closed loop,1,False,False,0.5854,0.9364,False,False
+oakland_ca,3,"Oakland, CA",dead end,1,True,True,1.0,1.0,True,True
+omaha_ne,1,"Omaha, NE",closed loop,2,False,False,0.6356,0.9323,False,False
+omaha_ne,2,"Omaha, NE",closed loop,2,False,False,0.6356,0.9323,False,False
+omaha_ne,3,"Omaha, NE",dead end,1,True,True,1.0,0.9988,True,True
+omaha_ne,4,"Omaha, NE",dead end,1,True,True,0.9988,0.9988,True,True
+omaha_ne,5,"Omaha, NE",dead end,2,False,False,0.7967,0.9988,False,True
+omaha_ne,6,"Omaha, NE",dead end,1,True,True,0.9994,0.9988,True,True
+omaha_ne,7,"Omaha, NE",dead end,2,False,False,0.7967,0.9988,False,True
+orlando_fl,1,"Orlando, FL",dead end,2,True,True,1.0,1.0,True,True
+orlando_fl,2,"Orlando, FL",dead end,1,True,False,0.0045,0.9315,False,False
+philadelphia,1,"Philadelphia, PA",dead end,1,True,True,1.0,0.9999,True,True
+philadelphia,2,"Philadelphia, PA",dead end,1,True,True,0.9997,0.9999,True,True
+philadelphia,3,"Philadelphia, PA",dead end,1,True,False,0.0758,0.8993,False,False
+philadelphia,4,"Philadelphia, PA",closed loop,2,False,False,0.823,0.8993,False,False
+phoenix,1,"Phoenix, AZ",closed loop,4,False,False,0.6631,0.9454,False,False
+phoenix,2,"Phoenix, AZ",dead end,1,True,True,0.9994,0.9997,True,True
+phoenix,3,"Phoenix, AZ",dead end,1,True,True,1.0,0.9997,True,True
+pittsburgh,1,"Pittsburgh, PA",closed loop,2,False,False,0.6829,0.9062,False,False
+pittsburgh,2,"Pittsburgh, PA",closed loop,2,False,False,0.6829,0.9062,False,False
+pittsburgh,3,"Pittsburgh, PA",dead end,1,True,True,1.0,1.0,True,True
+pittsburgh,4,"Pittsburgh, PA",dead end,1,True,False,0.1117,0.9062,False,False
+portland,1,"Portland, ME",dead end,1,True,True,1.0,1.0,True,True
+portland_or,1,"Portland, OR",dead end,3,True,True,1.0,1.0,True,True
+portland_or,2,"Portland, OR",closed loop,2,False,False,0.6747,0.9237,False,False
+providence,1,"Providence, RI",dead end,1,True,True,1.0,0.9998,True,True
+providence,2,"Providence, RI",dead end,1,True,True,0.9997,0.9998,True,True
+raleigh_nc,1,"Raleigh, NC",closed loop,2,False,False,0.6178,0.9201,False,False
+raleigh_nc,2,"Raleigh, NC",dead end,1,True,True,1.0,1.0,True,True
+raleigh_nc,3,"Raleigh, NC",dead end,1,True,False,0.0294,0.9201,False,False
+richmond,1,"Richmond, VA",dead end,1,True,True,1.0,1.0,True,True
+rochester_ny,1,"Rochester, NY",dead end,1,True,True,1.0,1.0,True,True
+salt_lake_city_ut,1,"Salt Lake City, UT",dead end,2,True,True,1.0,1.0,True,True
+san_antonio_tx,1,"San Antonio, TX",closed loop,2,False,False,0.5905,0.9435,False,False
+san_antonio_tx,2,"San Antonio, TX",closed loop,2,False,False,0.5905,0.9435,False,False
+san_diego_ca,1,"San Diego, CA",dead end,1,True,True,0.9987,0.9941,True,True
+san_diego_ca,2,"San Diego, CA",dead end,1,True,True,0.9908,0.9941,True,True
+san_diego_ca,3,"San Diego, CA",dead end,1,True,True,0.9947,0.9941,True,True
+san_diego_ca,4,"San Diego, CA",dead end,1,True,True,0.9941,0.9941,True,True
+san_diego_ca,5,"San Diego, CA",dead end,1,True,True,0.9927,0.9941,True,True
+san_diego_ca,6,"San Diego, CA",dead end,2,False,False,0.81,0.9941,False,True
+san_diego_ca,7,"San Diego, CA",dead end,1,True,True,0.9967,0.9941,True,True
+san_diego_ca,8,"San Diego, CA",dead end,1,True,True,0.9934,0.9941,True,True
+san_diego_ca,9,"San Diego, CA",dead end,1,True,True,0.9914,0.9941,True,True
+san_diego_ca,10,"San Diego, CA",dead end,1,True,True,0.9974,0.9941,True,True
+san_diego_ca,11,"San Diego, CA",dead end,2,False,False,0.81,0.9941,False,True
+san_diego_ca,12,"San Diego, CA",dead end,1,True,True,0.9954,0.9941,True,True
+san_diego_ca,13,"San Diego, CA",closed loop,2,False,False,0.7299,0.8912,False,False
+san_diego_ca,14,"San Diego, CA",dead end,1,True,True,0.9901,0.9941,True,True
+san_diego_ca,15,"San Diego, CA",dead end,1,True,True,0.9993,0.9941,True,True
+san_diego_ca,16,"San Diego, CA",dead end,1,True,True,0.9921,0.9941,True,True
+san_diego_ca,17,"San Diego, CA",dead end,2,False,False,0.81,0.9941,False,True
+san_diego_ca,18,"San Diego, CA",dead end,1,True,True,0.998,0.9941,True,True
+san_diego_ca,19,"San Diego, CA",dead end,1,True,True,0.996,0.9941,True,True
+san_diego_ca,20,"San Diego, CA",dead end,1,True,True,1.0,0.9941,True,True
+san_francisco,1,"San Francisco, CA",dead end,1,True,True,0.9997,0.9997,True,True
+san_francisco,2,"San Francisco, CA",dead end,5,True,True,1.0,0.9997,True,True
+san_francisco,3,"San Francisco, CA",closed loop,4,False,False,0.7483,0.9409,False,False
+san_francisco,4,"San Francisco, CA",dead end,1,True,True,0.9993,0.9997,True,True
+savannah,1,"Savannah, GA",dead end,1,True,True,1.0,0.9997,True,True
+savannah,2,"Savannah, GA",closed loop,10,False,False,0.8589,0.9356,False,False
+savannah,3,"Savannah, GA",dead end,1,True,True,0.9994,0.9997,True,True
+savannah,4,"Savannah, GA",closed loop,4,False,False,0.7783,0.9356,False,False
+savannah,5,"Savannah, GA",closed loop,2,False,False,0.7156,0.9356,False,False
+savannah,6,"Savannah, GA",closed loop,1,False,False,0.5608,0.9356,False,False
+seattle_wa,1,"Seattle, WA",dead end,2,True,True,0.9996,0.9998,True,True
+seattle_wa,2,"Seattle, WA",dead end,1,True,True,1.0,0.9998,True,True
+seattle_wa,3,"Seattle, WA",dead end,2,True,False,0.0176,0.9579,False,False
+tacoma_wa,1,"Tacoma, WA",closed loop,4,False,False,0.758,0.9322,False,False
+tampa_fl,1,"Tampa, FL",dead end,1,True,True,1.0,0.998,True,True
+tampa_fl,2,"Tampa, FL",dead end,1,True,True,0.9985,0.998,True,True
+tampa_fl,3,"Tampa, FL",dead end,1,True,True,0.999,0.998,True,True
+tampa_fl,4,"Tampa, FL",dead end,3,True,False,0.1284,0.9373,False,False
+tampa_fl,5,"Tampa, FL",dead end,6,True,True,0.997,0.998,True,True
+tampa_fl,6,"Tampa, FL",closed loop,2,False,False,0.7239,0.9373,False,False
+tampa_fl,7,"Tampa, FL",dead end,1,True,True,0.9995,0.998,True,True
+wilmington_de,1,"Wilmington, DE",closed loop,2,True,True,0.9995,0.9208,True,False
+wilmington_de,2,"Wilmington, DE",dead end,1,True,True,0.9985,0.9998,True,True
+wilmington_de,3,"Wilmington, DE",dead end,1,True,True,1.0,0.9998,True,True
+wilmington_de,4,"Wilmington, DE",dead end,2,True,False,0.1977,0.9208,False,False
+wilmington_de,5,"Wilmington, DE",dead end,2,True,False,0.0711,0.9208,False,False

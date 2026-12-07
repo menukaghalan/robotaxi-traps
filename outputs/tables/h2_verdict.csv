@@ -1,0 +1,5 @@
+label,macro_auc_A,ci,better_than_chance,auc_diff_vs_low_out-degree,auc_diff_vs_low_degree,better_than_degree,h2_supported
+hard trap,0.6552,"[0.591, 0.721]",True,-0.2779,-0.2704,False,False
+trap-like 1%,0.2711,"[0.237, 0.306]",False,-0.5863,-0.5781,False,False
+trap-like 5%,0.2677,"[0.239, 0.299]",False,-0.5107,-0.5071,False,False
+trap-like 10%,0.3035,"[0.279, 0.330]",False,-0.4408,-0.436,False,False

@@ -1,0 +1,6 @@
+role,nodes,A_min,A_median,A_max,cases,no_inflow_nodes,no_inflow_A_equals_1/15
+trap sink,130,2.3509,6.4027,12.4166,119,0,
+trap feeder,84,0.256,0.49,0.7675,46,0,
+isolated fragment,109,0.0667,1.0,1.1203,49,5,True
+no way in,259,0.0667,0.0667,0.161,0,141,True
+normal,96270,0.0943,0.8838,2.3394,0,0,
