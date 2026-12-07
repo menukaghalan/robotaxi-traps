@@ -1,0 +1,3 @@
+city,nodes,original_edges,simplified_edges,iterations,max_error_vs_networkx
+Boston,5613,12225,12181,134,3.647266570792201e-12
+Chicago,3273,8201,8166,128,5.043343130270439e-13

@@ -1,0 +1,16 @@
+node_id,latitude,longitude,in_degree,out_degree,scc_id,scc_size,closed_scc,osm_url
+61362488,42.3581061,-71.071001,2,1,32,2,True,https://www.openstreetmap.org/node/61362488
+61362490,42.3583146,-71.0711067,1,1,32,2,True,https://www.openstreetmap.org/node/61362490
+61379436,42.3478053,-71.0810576,2,1,1,1,False,https://www.openstreetmap.org/node/61379436
+61409807,42.347916,-71.0913334,2,0,0,1,True,https://www.openstreetmap.org/node/61409807
+61426532,42.3486158,-71.0569345,1,0,57,1,True,https://www.openstreetmap.org/node/61426532
+61443042,42.3465842,-71.0577279,1,2,11,1,False,https://www.openstreetmap.org/node/61443042
+61444780,42.3469364,-71.0633281,2,1,3,1,False,https://www.openstreetmap.org/node/61444780
+61444789,42.3467135,-71.0622492,2,1,4,1,False,https://www.openstreetmap.org/node/61444789
+61444915,42.3475987,-71.059658,2,1,5,1,False,https://www.openstreetmap.org/node/61444915
+61444980,42.3469973,-71.0618688,2,1,33,1,False,https://www.openstreetmap.org/node/61444980
+277040531,42.3479649,-71.0719508,2,1,2,1,False,https://www.openstreetmap.org/node/277040531
+1005006240,42.3514051,-71.0931982,2,1,22,1,False,https://www.openstreetmap.org/node/1005006240
+2931962570,42.3483628,-71.0575133,1,0,10,1,True,https://www.openstreetmap.org/node/2931962570
+3008066131,42.3482859,-71.0483372,2,1,12,1,False,https://www.openstreetmap.org/node/3008066131
+8777418656,42.3473229,-71.0436363,1,0,13,1,True,https://www.openstreetmap.org/node/8777418656
