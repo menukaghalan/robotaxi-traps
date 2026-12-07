@@ -130,8 +130,10 @@ def _label_cases(fig, ax, cases) -> None:
 
 
 def plot_city(df: pd.DataFrame, edges: pd.DataFrame, name: str, radius_m: float, path: Path,
-              cases=None, dpi: int = 200):
-    """Map one city. `cases` (x, y, case_id) adds numbered labels for hand-tagging."""
+              cases=None, dpi: int = 200, centre=None):
+    """Map one city. `cases` (x, y, case_id) adds numbered labels for hand-tagging.
+    `centre` = (lon, lat) of the study-area centre from configs/cities.csv; without
+    it the circle is drawn around the intersection nearest the centre."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -153,7 +155,8 @@ def plot_city(df: pd.DataFrame, edges: pd.DataFrame, name: str, radius_m: float,
     ax.scatter(traps["x"], traps["y"], s=40, color="#eb6834", edgecolors="#fcfcfb", linewidths=1,
                label=f"hard trap ({len(traps)})", zorder=4)
     geographic = df["y"].abs().max() <= 90
-    centre = df.loc[df["dist_m"].idxmin(), ["x", "y"]].to_numpy(float)
+    centre = (np.asarray(centre, float) if centre is not None
+              else df.loc[df["dist_m"].idxmin(), ["x", "y"]].to_numpy(float))
     theta = np.linspace(0, 2 * np.pi, 361)
     if geographic:  # study-area circle drawn in degrees
         lat0 = np.radians(centre[1])
@@ -189,7 +192,8 @@ def run_city(row, plot: bool = False, dangling: str = "self") -> dict:
         fig_dir = ROOT / "outputs" / "figures" / "city_traps"
         fig_dir.mkdir(parents=True, exist_ok=True)
         plot_city(df, edges, f"{row['city']}, {row['state']}", radius,
-                  fig_dir / f"{row['stem']}_traps_amplification.png")
+                  fig_dir / f"{row['stem']}_traps_amplification.png",
+                  centre=(float(row["longitude"]), float(row["latitude"])))
     return summary
 
 

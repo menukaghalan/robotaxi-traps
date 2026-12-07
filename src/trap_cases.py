@@ -8,8 +8,12 @@ ending at the same dead end is tagged once. Writes:
     outputs/tables/hard_trap_tagging.csv     one row per case
     outputs/figures/city_traps/*.png         maps with case numbers
 
-Fill in the `tag` column by hand: real, map error, or boundary artifact.
-Re-running keeps any tags and notes already entered.
+The `tag` column is filled in by hand with one of four tags: real, map error,
+boundary artifact, or filter artifact (the road continues on a service road,
+alley, parking aisle or garage that the `drive` filter drops). All 202 cases
+are tagged. Re-running keeps any tags and notes already entered. If src/trap_evidence.py
+has been run, its OSM-based `suggested_tag` and `suggested_reason` are shown
+next to `tag` as a starting point; they never fill in `tag` itself.
 """
 from __future__ import annotations
 
@@ -27,9 +31,10 @@ from city_pagerank import EARTH_R, plot_city
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSHEET = ROOT / "outputs" / "tables" / "hard_trap_tagging.csv"
+EVIDENCE = ROOT / "outputs" / "tables" / "hard_trap_evidence.csv"
 NEAR_BOX_EDGE_M = 250.0
 
-COLUMNS = ["city", "state", "stem", "case_id", "tag", "notes", "n_hard_trap_nodes", "n_case_nodes",
+COLUMNS = ["city", "state", "stem", "case_id", "tag", "notes", "suggested_tag", "suggested_reason", "n_hard_trap_nodes", "n_case_nodes",
            "end_type", "end_gap_to_box_edge_m", "near_box_edge", "road_names", "road_refs",
            "highway_types", "access_tags", "service_tags", "lat", "lon", "osm_url", "node_ids"]
 
@@ -134,6 +139,11 @@ def write_worksheet(rows: list[dict], path: Path = WORKSHEET) -> pd.DataFrame:
         kept = {(s, n): (t, c) for s, n, t, c in zip(old["stem"], old["node_ids"], old["tag"], old["notes"])}
         pairs = [kept.get((s, n), ("", "")) for s, n in zip(out["stem"], out["node_ids"])]
         out["tag"], out["notes"] = [p[0] for p in pairs], [p[1] for p in pairs]
+    if EVIDENCE.exists():  # OSM-based suggestions from src/trap_evidence.py, matched by case nodes
+        ev = pd.read_csv(EVIDENCE, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+        hint = {(s, n): (t, r) for s, n, t, r in zip(ev["stem"], ev["node_ids"], ev["suggested_tag"], ev["suggested_reason"])}
+        pairs = [hint.get((s, str(n)), ("", "")) for s, n in zip(out["stem"], out["node_ids"])]
+        out["suggested_tag"], out["suggested_reason"] = [p[0] for p in pairs], [p[1] for p in pairs]
     out = out[[c for c in COLUMNS if c in out.columns]]
     path.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(path, index=False, encoding="utf-8-sig")
@@ -153,7 +163,7 @@ def main() -> None:
         if cases:
             add_road_evidence(cases, ROOT / "data" / "raw_graphs" / f"{stem}.graphml.xml", df)
         plot_city(df, edges, f"{row['city']}, {row['state']}", float(row["study_radius_m"]),
-                  fig_dir / f"{stem}_traps_amplification.png", cases=cases, dpi=150)
+                  fig_dir / f"{stem}_traps_amplification.png", cases=cases, dpi=150, centre=(lon0, lat0))
         for c in cases:
             rows.append({"city": row["city"], "state": row["state"], "stem": stem, **c,
                          "osm_url": f"https://www.openstreetmap.org/?mlat={c['lat']}&mlon={c['lon']}"
