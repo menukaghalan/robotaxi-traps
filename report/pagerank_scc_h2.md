@@ -1,4 +1,10 @@
-# PageRank, validation, SCC findings and H2 (Member 2 section, draft)
+# PageRank, validation, SCC findings and H2 (Member 2)
+
+**Key findings**
+- Our own PageRank matches NetworkX, an exact solve, and a direct sparse solve on all 50 cities (relative error ≤ 6×10⁻⁷).
+- 323 study-area intersections (0.33%) in 47 cities cannot reach the main network. After checking every case against OpenStreetMap, only **67 (21%) are genuine traps or map errors**; the rest come from the map edge or from the `drive` filter.
+- **Pre-registered H2 is not supported:** amplification beats chance on hard traps (AUC 0.655) but loses to low out-degree (0.933), and it is below chance on the trap-like labels.
+- **Exploratory:** amplification is a *sink* detector. It ranks every enterable trap sink above every normal intersection in all 42 cities that have one, and it finds closed-loop spider traps that degree misses.
 
 ## 1. PageRank implementation (MMDS Chapter 5)
 
@@ -72,12 +78,20 @@ We then replay OSMnx's `drive` filter on each way leaving the trap, and suggest 
 *"Filter artifact" is a fourth tag added to the plan's three. It is neither real (a car can drive on) nor a map error (OSM is correct): the trap comes from our choice of the `drive` network type. In summaries, boundary and filter artifacts can be grouped as download artifacts.*
 
 **Two artifacts explain most of what we flagged:**
-- **Motorways and the box edge.** OSMnx simplifies the graph *before* clipping it to the box. If a motorway has no junction between the trap and the box edge, its whole edge disappears, even several kilometres inside the box. 42 of the 48 motorway cases are of this kind.
+- **Motorways and the box edge.** OSMnx simplifies the graph *before* clipping it to the box. If a motorway has no junction between the trap and the box edge, its whole edge disappears, even several kilometres inside the box. 44 of the 48 motorway cases are of this kind.
 - **The `drive` filter.** Most residential "traps" are one-way streets that continue as a service road, alley or parking aisle. A real car can use these, but the drive network leaves them out.
 
-**What remains genuine is small:** only **67 of 323 hard-trap intersections (21%)** are tagged *real* or *map error*. Among the real ones, 26 are closed fragments, such as gated areas.
+**What remains genuine is small:** only **67 of 323 hard-trap intersections (21%)** are tagged *real* or *map error* (`hard_trap_tags.png`, `outputs/tables/hard_trap_tags_by_role.csv`, built by `src/trap_tags.py`). Among the real ones, 26 are closed fragments, such as gated areas.
 
-**This matters for H2.** 70 of the 84 feeders belong to boundary-artifact cases, and 70 of the 109 isolated fragments to filter-artifact cases. So most of the intersections A ranks low are artifacts.
+| Tag | Trap sinks | Trap feeders | Isolated fragments | Total |
+|---|---:|---:|---:|---:|
+| Real | 31 | 1 | 26 | 58 |
+| Map error | 2 | 0 | 7 | 9 |
+| Boundary artifact | 12 | 80 | 6 | 98 |
+| Filter artifact | 85 | 3 | 70 | 158 |
+| **All** | **130** | **84** | **109** | **323** |
+
+**This matters for H2.** 80 of the 84 feeders belong to boundary-artifact cases, and 70 of the 109 isolated fragments to filter-artifact cases. So most of the intersections A ranks low are artifacts.
 
 *Example: Tampa case 6 (Eastport Drive) was `access=permissive` at download and became `access=private` on Nov 29, 2026, so the filter replay is right.*
 
@@ -172,5 +186,18 @@ These are areas the random walk drifts into easily and is slow to leave. Yet a c
 python src/city_pagerank.py --all     # PageRank, amplification, SCC labels (about 5 s)
 python src/h2_amplification.py        # H2 node table + tables (about 30 s)
 python src/h2_figures.py              # H2 figures
+python src/trap_cases.py              # tagging worksheet + numbered city maps (needs data/raw_graphs)
+python src/trap_evidence.py --offline # OSM evidence from the cache (first run online: about 20 min)
+python src/trap_tags.py               # tags x roles table and figure (CSV inputs only)
 python -m pytest                      # all tests
 ```
+
+## Figures for the final report
+
+| Figure | File | Shows |
+|---|---|---|
+| Spider trap on the validation graph | `outputs/figures/toy_trap_mass_vs_damping.png` | PageRank behaves as Chapter 5 predicts |
+| What the hard traps are | `outputs/figures/hard_trap_tags.png` | Tags x roles: 67 of 323 genuine |
+| H2 result | `outputs/figures/h2_detector_auc.png` | AUC with city-bootstrap CIs, A vs degree |
+| Why | `outputs/figures/h2_amplification_by_role.png` | Amplification separates trap sinks from everything else |
+| One city | `outputs/figures/city_traps/boston_traps_amplification.png` | Hard traps and amplification on the Boston map |

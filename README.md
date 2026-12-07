@@ -128,6 +128,7 @@ python -m pytest              # run all tests
 | `src/city_pagerank.py` | PageRank + amplification + hard traps for real cities from the Parquet tables |
 | `src/trap_cases.py` | Hard-trap tagging worksheet and numbered city maps |
 | `src/trap_evidence.py` | OSM evidence for each hard-trap case (cached OSM API calls) and a suggested tag for the hand review |
+| `src/trap_tags.py` | Hand tags x trap roles: `outputs/tables/hard_trap_tags_by_role.csv` and `outputs/figures/hard_trap_tags.png` (CSV inputs only) |
 | `src/detection.py` | Detection metrics for H2: ROC AUC, average precision, top-k (fair with ties), city bootstrap CI |
 | `src/h2_amplification.py` | H2 test: amplification vs chance and degree on all 50 cities, trap roles, sensitivity |
 | `src/h2_figures.py` | H2 figures (`outputs/figures/h2_*.png`) |
