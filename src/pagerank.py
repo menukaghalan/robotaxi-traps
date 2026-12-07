@@ -152,6 +152,32 @@ def pagerank_exact(n: int, src, dst, d: float = 0.85, weight=None, teleport=None
     return np.linalg.solve(A, (1.0 - d) * t)
 
 
+def pagerank_sparse_solve(n: int, src, dst, d: float = 0.85, weight=None, teleport=None,
+                          dangling: str = "teleport") -> np.ndarray:
+    """Solve the same PageRank equations as pagerank_exact, but with a sparse
+    direct solver, so it also works on real cities (thousands of nodes).
+
+    Used only to check that power iteration converged to the right answer.
+    The dead-end term in "teleport" mode is a rank-one update, d * t a^T,
+    handled with the Sherman-Morrison formula so the matrix stays sparse:
+        B = I - d M,   (B - d t a^T)^-1 b = x + d y (a . x) / (1 - d (a . y))
+    where x = B^-1 b and y = B^-1 t.
+    """
+    from scipy.sparse.linalg import spsolve
+
+    if not 0.0 <= d < 1.0:
+        raise ValueError("exact solve needs 0 <= d < 1")
+    M, is_dangling = transition_matrix(n, src, dst, weight, dangling)
+    t = _teleport_vector(n, teleport)
+    B = (sp.identity(n, format="csc") - d * M.tocsc()).tocsc()
+    x = spsolve(B, (1.0 - d) * t)
+    if dangling == "teleport" and is_dangling.any():
+        y = spsolve(B, t)
+        a = is_dangling.astype(float)
+        x = x + d * y * (a @ x) / (1.0 - d * (a @ y))
+    return np.asarray(x, dtype=float)
+
+
 def amplification(r_high_d: np.ndarray, r_low_d: np.ndarray) -> np.ndarray:
     """PageRank amplification A(v) = PR(v; d=0.99) / PR(v; d=0.85).
 

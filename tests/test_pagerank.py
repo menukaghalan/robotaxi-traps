@@ -4,7 +4,8 @@ import numpy as np
 import pytest
 
 import toy_graph as toy
-from pagerank import amplification, pagerank, pagerank_exact, trap_mass, transition_matrix
+from pagerank import (amplification, pagerank, pagerank_exact, pagerank_sparse_solve, trap_mass,
+                      transition_matrix)
 
 
 def nx_pagerank(n, src, dst, d):
@@ -71,6 +72,16 @@ def test_random_multigraphs_match_networkx(seed):
 def test_every_dangling_mode_matches_exact_solve(mode):
     r = pagerank(toy.N, SRC, DST, d=0.85, dangling=mode, tol=1e-14)
     np.testing.assert_allclose(r.ranks, pagerank_exact(toy.N, SRC, DST, 0.85, dangling=mode), atol=1e-12)
+
+
+@pytest.mark.parametrize("mode", ["teleport", "leak", "self"])
+@pytest.mark.parametrize("seed", range(3))
+def test_sparse_solve_matches_dense_solve(mode, seed):
+    # the sparse solver checks power iteration on real cities, so check it first
+    n, src, dst = random_graph(seed)
+    for d in (0.5, 0.85, 0.99):
+        np.testing.assert_allclose(pagerank_sparse_solve(n, src, dst, d, dangling=mode),
+                                   pagerank_exact(n, src, dst, d, dangling=mode), atol=1e-12)
 
 
 def test_personalised_teleport_matches_networkx():
