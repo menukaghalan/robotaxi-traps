@@ -1,0 +1,51 @@
+state,city,nodes_total,nodes_study,largest_scc_share_study,hard_traps,amp_gt_1_study,amp_p99_study,dangling
+MA,Boston,5613,2617,0.9862,15,555,1.847,self
+IL,Chicago,3273,1902,0.9911,6,464,1.4553,self
+AZ,Phoenix,3032,1668,0.9952,6,736,1.4006,self
+PA,Pittsburgh,4544,2373,0.9945,6,751,1.6454,self
+CA,San Francisco,4706,2976,0.9913,11,918,1.3747,self
+PA,Philadelphia,7377,3838,0.9966,5,679,1.6244,self
+MD,Baltimore,4648,2627,0.989,18,694,1.6147,self
+RI,Providence,5480,2918,0.9983,2,1082,1.4046,self
+CT,New Haven,2429,1268,0.9992,1,391,1.7481,self
+CT,Hartford,2220,1163,0.994,5,273,1.4409,self
+VA,Richmond,4016,2035,0.9961,1,718,1.3942,self
+GA,Savannah,3017,1637,0.9841,19,465,1.3184,self
+SC,Charleston,1694,760,1.0,0,235,1.7254,self
+LA,New Orleans,6810,3230,0.9969,4,1131,1.5572,self
+ME,Portland,2647,1420,0.9993,1,603,1.3769,self
+DE,Wilmington,3264,2038,0.9921,8,575,1.7223,self
+NY,Albany,2473,1373,0.9927,7,358,1.4126,self
+NY,New York,3649,1764,0.996,2,405,1.8804,self
+MN,Minneapolis,3891,1842,0.987,8,343,1.3722,self
+IN,Indianapolis,3591,1896,0.9953,8,475,1.3224,self
+OH,Columbus,3405,1696,0.9917,7,374,1.2249,self
+MI,Detroit,3984,1995,0.9995,0,562,1.3724,self
+OH,Cleveland,1931,903,0.9867,9,150,1.3579,self
+NY,Buffalo,2434,1243,0.9968,2,263,1.3446,self
+NY,Rochester,3846,2116,0.9991,1,804,1.4375,self
+WI,Milwaukee,3368,1704,0.9935,9,468,1.2449,self
+UT,Salt Lake City,3502,1980,0.9975,2,635,1.2149,self
+TX,Dallas,5050,2304,0.9978,3,552,1.3052,self
+TX,Houston,6255,2776,0.9953,8,805,1.2658,self
+TX,Austin,4060,2056,0.9917,9,669,1.2071,self
+TX,San Antonio,4940,2282,0.9965,4,933,1.3341,self
+TX,Fort Worth,3857,1829,0.9907,11,532,1.3207,self
+FL,Orlando,3892,2014,0.996,3,787,1.2643,self
+FL,Tampa,3993,1994,0.9885,15,550,1.2813,self
+FL,Jacksonville,4005,2005,0.993,7,616,1.2498,self
+NC,Raleigh,3307,1770,0.9966,4,676,1.3838,self
+WA,Seattle,4912,2503,0.9952,5,797,1.2742,self
+OR,Portland,5217,2891,0.9962,5,942,1.399,self
+OH,Cincinnati,3817,1996,0.9945,4,494,1.4136,self
+CA,Oakland,4161,2272,0.9974,4,795,1.3072,self
+WA,Tacoma,2826,1430,0.9965,4,524,1.2379,self
+HI,Honolulu,2637,1472,0.9966,5,552,1.4389,self
+NC,Asheville,2666,1363,1.0,0,540,1.2723,self
+MN,Duluth,1637,831,0.9952,3,335,1.2116,self
+NE,Omaha,3379,1670,0.9886,11,607,1.2998,self
+NE,Lincoln,3040,1506,0.9967,3,707,1.2876,self
+NV,Las Vegas,4220,2136,0.993,9,493,1.1867,self
+NC,Charlotte,3938,2006,0.9935,10,596,1.2401,self
+TN,Chattanooga,2405,1248,0.9904,9,425,1.3593,self
+CA,San Diego,3350,1516,0.9749,24,409,2.8279,self

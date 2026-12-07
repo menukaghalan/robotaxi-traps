@@ -1,0 +1,9 @@
+[project]
+name = "robotaxi-traps"
+version = "0.1.0"
+description = "Where would a robotaxi get stuck? Escape difficulty in directed urban road networks."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
