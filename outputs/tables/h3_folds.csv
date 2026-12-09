@@ -1,0 +1,51 @@
+city,state,stem,city_type,fold
+Orlando,FL,orlando_fl,Car-oriented/Sun Belt,0
+Phoenix,AZ,phoenix,Car-oriented/Sun Belt,0
+San Antonio,TX,san_antonio_tx,Car-oriented/Sun Belt,0
+Indianapolis,IN,indianapolis_in,Grid-dominated,0
+Salt Lake City,UT,salt_lake_city_ut,Grid-dominated,0
+Providence,RI,providence,Historic/mixed,0
+Savannah,GA,savannah,Historic/mixed,0
+Wilmington,DE,wilmington_de,Historic/mixed,0
+Asheville,NC,asheville_nc,Terrain/water,0
+Seattle,WA,seattle_wa,Terrain/water,0
+Dallas,TX,dallas_tx,Car-oriented/Sun Belt,1
+Houston,TX,houston_tx,Car-oriented/Sun Belt,1
+Las Vegas,NV,las_vegas_nv,Car-oriented/Sun Belt,1
+Lincoln,NE,lincoln_ne,Grid-dominated,1
+Omaha,NE,omaha_ne,Grid-dominated,1
+Boston,MA,boston,Historic/mixed,1
+New Haven,CT,new_haven,Historic/mixed,1
+New Orleans,LA,new_orleans,Historic/mixed,1
+Honolulu,HI,honolulu_hi,Terrain/water,1
+San Francisco,CA,san_francisco,Terrain/water,1
+Austin,TX,austin_tx,Car-oriented/Sun Belt,2
+Raleigh,NC,raleigh_nc,Car-oriented/Sun Belt,2
+Buffalo,NY,buffalo_ny,Grid-dominated,2
+Milwaukee,WI,milwaukee_wi,Grid-dominated,2
+New York,NY,new_york_ny,Grid-dominated,2
+Albany,NY,albany_ny,Historic/mixed,2
+Hartford,CT,hartford,Historic/mixed,2
+Portland,ME,portland,Historic/mixed,2
+Pittsburgh,PA,pittsburgh,Terrain/water,2
+Portland,OR,portland_or,Terrain/water,2
+Fort Worth,TX,fort_worth_tx,Car-oriented/Sun Belt,3
+Jacksonville,FL,jacksonville_fl,Car-oriented/Sun Belt,3
+Chicago,IL,chicago,Grid-dominated,3
+Cleveland,OH,cleveland_oh,Grid-dominated,3
+Detroit,MI,detroit_mi,Grid-dominated,3
+Philadelphia,PA,philadelphia,Historic/mixed,3
+Richmond,VA,richmond,Historic/mixed,3
+Cincinnati,OH,cincinnati_oh,Terrain/water,3
+Oakland,CA,oakland_ca,Terrain/water,3
+San Diego,CA,san_diego_ca,Terrain/water,3
+Charlotte,NC,charlotte_nc,Car-oriented/Sun Belt,4
+Tampa,FL,tampa_fl,Car-oriented/Sun Belt,4
+Columbus,OH,columbus_oh,Grid-dominated,4
+Minneapolis,MN,minneapolis_mn,Grid-dominated,4
+Rochester,NY,rochester_ny,Grid-dominated,4
+Baltimore,MD,baltimore,Historic/mixed,4
+Charleston,SC,charleston,Historic/mixed,4
+Chattanooga,TN,chattanooga_tn,Terrain/water,4
+Duluth,MN,duluth_mn,Terrain/water,4
+Tacoma,WA,tacoma_wa,Terrain/water,4
