@@ -16,6 +16,7 @@ A node with no legal route out is always inf, never skipped.
 Run on the full 4 km graph; report only study-area nodes.
 
     python src/escape.py --city Boston
+    python src/escape.py --all         # every city -> data/escape/<stem>.parquet
 """
 from __future__ import annotations
 
@@ -28,7 +29,7 @@ import pandas as pd
 import scipy.sparse as sp
 from scipy.sparse.csgraph import dijkstra
 
-from cities import city_tables, find_city
+from cities import city_tables, find_city, load_cities
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_NEAR_EXIT_M = 200.0
@@ -88,11 +89,29 @@ def run_city(name: str, state: str | None = None) -> pd.DataFrame:
     return out
 
 
+def run_all() -> pd.DataFrame:
+    """Every city in configs/cities.csv; returns one summary row per city."""
+    rows = []
+    for c in load_cities().itertuples():
+        eps = run_city(c.city, c.state)["escape_ratio"]
+        rows.append({"stem": c.stem, "nodes": len(eps), "skipped": int(eps.isna().sum()),
+                     "inf": int(np.isinf(eps).sum())})
+        print(f"{c.stem:<20} {len(eps):>6} nodes  {rows[-1]['skipped']:>5} skipped  {rows[-1]['inf']:>3} inf")
+    return pd.DataFrame(rows)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--city", required=True)
-    p.add_argument("--state")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--city", help="city name as in configs/cities.csv")
+    g.add_argument("--all", action="store_true", help="run every city in configs/cities.csv")
+    p.add_argument("--state", help="two-letter state, needed only for duplicate names (Portland)")
     a = p.parse_args(argv)
+    if a.all:
+        s = run_all()
+        print(f"\n{len(s)} cities, {s['nodes'].sum()} study-area nodes, {s['skipped'].sum()} skipped, "
+              f"{s['inf'].sum()} with eps = inf")
+        return
     df = run_city(a.city, a.state)
     eps = df["escape_ratio"]
     finite = eps[np.isfinite(eps)]
