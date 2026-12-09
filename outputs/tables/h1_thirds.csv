@@ -1,0 +1,4 @@
+oneway_third,oneway_min,oneway_max,n_cities,median_pct_p95,median_pct_1_5
+low,7.21,18.51,17,3.658,2.101
+medium,18.83,25.73,16,4.978,2.143
+high,25.92,71.93,17,6.143,2.3
