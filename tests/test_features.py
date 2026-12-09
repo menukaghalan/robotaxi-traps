@@ -39,7 +39,7 @@ def test_hand_checked_graph():
     assert f["und_reach_2hop"].tolist() == [3, 3, 3, 3]
     np.testing.assert_allclose(f["out_reach_share_2hop"], [1.0, 2 / 3, 0.0, 2 / 3])
     np.testing.assert_allclose(f["mean_edge_m"], [100, 225, 200, 300])
-    np.testing.assert_allclose(f["min_out_edge_m"], [100, 200, np.nan, 300])  # NaN at the dead end
+    np.testing.assert_allclose(f["min_out_edge_m"], [100, 200, 0, 300])  # 0 at the dead end (no way out)
 
 
 def test_columns_and_index():
@@ -135,7 +135,7 @@ def test_isolated_node():
     assert np.isnan(row["oneway_share"])
     assert np.isnan(row["mean_edge_m"])
     assert np.isnan(row["out_reach_share_2hop"])
-    assert np.isnan(row["min_out_edge_m"])
+    assert row["min_out_edge_m"] == 0  # no outgoing edge -> 0, like a dead end
 
 
 def test_two_hop_boundary():
@@ -234,9 +234,38 @@ def test_boston_sanity(monkeypatch):
     monkeypatch.setattr(pd.DataFrame, "to_parquet", lambda *a, **k: None)  # don't overwrite data/features
     df = run_city("Boston")
     assert len(df) == 2617
-    assert int(df["trap_like_5"].notna().sum()) == 2429
-    assert int(df["trap_like_5"].sum()) == 136
-    assert int(df["trap_like_1"].sum()) == 40
-    assert int(df["trap_like_10"].sum()) == 257
-    assert int(df["min_out_edge_m"].isna().sum()) == 4
+    assert int(df["trap_like_5_percity"].notna().sum()) == 2429
+    assert int(df["trap_like_5_percity"].sum()) == 136
+    assert int(df["trap_like_1_percity"].sum()) == 40
+    assert int(df["trap_like_10_percity"].sum()) == 257
+    assert int((df["min_out_edge_m"] == 0).sum()) == int(df["dead_end"].sum()) == 4
+    assert not df[FEATURES].isna().any().any()
     assert not set(BANNED) & set(FEATURES)
+
+
+@pytest.mark.skipif(
+    len(list((ROOT / "data" / "features").glob("*.parquet"))) < 50,
+    reason="run `python src/features.py --all` first",
+)
+def test_all_cities_complete():
+    files = sorted((ROOT / "data" / "features").glob("*.parquet"))
+    assert len(files) == 50
+    df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+    assert len(df) == 96852                        # every study-area node, once
+    assert df["city"].nunique() == 50
+    assert not df.duplicated(["city", "osmid"]).any()
+    assert not df[FEATURES].isna().any().any()     # no gaps in any feature
+    assert int(df["hard_trap"].sum()) == 323
+    assert int(df["dead_end"].sum()) == 127
+    assert (df.loc[df["dead_end"], "min_out_edge_m"] == 0).all()
+    assert (df.loc[~df["dead_end"], "min_out_edge_m"] > 0).all()
+
+
+def test_percity_labels_are_named_as_such():
+    # whole-city cutoffs must not look like the training label (train.py sets its own per fold)
+    files = sorted((ROOT / "data" / "features").glob("*.parquet"))
+    if not files:
+        pytest.skip("run `python src/features.py --all` first")
+    cols = pd.read_parquet(files[0]).columns
+    assert {"trap_like_1_percity", "trap_like_5_percity", "trap_like_10_percity"} <= set(cols)
+    assert not {"trap_like_1", "trap_like_5", "trap_like_10"} & set(cols)

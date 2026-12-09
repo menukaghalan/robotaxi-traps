@@ -133,3 +133,32 @@ def test_boston_sanity(monkeypatch):
     assert df.loc[np.isinf(eps), "hard_trap"].all()
     finite = eps[np.isfinite(eps)]
     assert np.all(finite >= 1 - 1e-12)
+
+
+def test_all_flag_runs_every_city(monkeypatch, capsys):
+    import escape
+    from cities import load_cities
+
+    calls = []
+
+    def fake_run_city(name, state=None):
+        calls.append((name, state))
+        return pd.DataFrame({"hard_trap": [True, False, False],
+                             "escape_ratio": [np.inf, 1.0, np.nan]})
+
+    monkeypatch.setattr(escape, "run_city", fake_run_city)  # don't touch data/escape
+    escape.main(["--all"])
+    expected = [(c.city, c.state) for c in load_cities().itertuples()]
+    assert calls == expected
+    assert len(calls) == 50
+    out = capsys.readouterr().out
+    assert "50 cities" in out
+
+
+def test_city_and_all_are_exclusive():
+    import escape
+
+    with pytest.raises(SystemExit):
+        escape.main(["--city", "Boston", "--all"])
+    with pytest.raises(SystemExit):
+        escape.main([])

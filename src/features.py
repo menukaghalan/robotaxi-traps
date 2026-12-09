@@ -12,10 +12,16 @@ Labels (team plan):
 Nodes skipped by the escape ratio (within 200 m of an exit, eps = NaN) get
 trap_like = NaN and are left out of training.
 
-NB: here the cutoff is set on this ONE city, for a first look only. For the
-model, the cutoff must come from the training cities of each CV fold.
+NB: these trap_like_<pct>_percity columns use a cutoff set on this ONE city,
+for a first look only. The model never reads them: train.py sets its own
+cutoff from the training cities of each CV fold.
+
+Every feature is filled for every study-area node: min_out_edge_m is 0 at a
+dead end (there is no way out, so the shortest way out has length 0), and
+run_city refuses to save a city if any feature is still NaN.
 
     python src/features.py --city Boston
+    python src/features.py --all       # every city -> data/features/<stem>.parquet
 """
 from __future__ import annotations
 
@@ -26,7 +32,7 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
-from cities import city_tables, find_city
+from cities import city_tables, find_city, load_cities
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -91,7 +97,8 @@ def local_features(n: int, src, dst, length, oneway) -> pd.DataFrame:
     n_inc = np.bincount(ends, minlength=n)
     ow_inc = np.bincount(ends, weights=np.tile(oneway[keep], 2).astype(float), minlength=n)
     len_inc = np.bincount(ends, weights=np.tile(length[keep], 2), minlength=n)
-    min_out = pd.Series(length[keep]).groupby(src[keep]).min().reindex(range(n)).to_numpy()
+    # shortest outgoing edge; a dead end has none, so 0 (dead_end flags it separately)
+    min_out = pd.Series(length[keep]).groupby(src[keep]).min().reindex(range(n), fill_value=0.0).to_numpy()
 
     out2 = _reach_2hop(A)
     in2 = _reach_2hop(A.T.tocsr())
@@ -107,7 +114,7 @@ def local_features(n: int, src, dst, length, oneway) -> pd.DataFrame:
             "und_reach_2hop": und2,
             "out_reach_share_2hop": out2 / und2,  # 1 = one-way rules hide nothing nearby
             "mean_edge_m": len_inc / n_inc,
-            "min_out_edge_m": min_out,             # NaN at dead ends
+            "min_out_edge_m": min_out,             # 0 at dead ends
         })
 
 
@@ -144,10 +151,17 @@ def run_city(name: str, state: str | None = None) -> pd.DataFrame:
     feats = local_features(len(pr), idx.loc[e["u"].to_numpy()].to_numpy(), idx.loc[e["v"].to_numpy()].to_numpy(),
                            e["length"].to_numpy(), is_oneway(e["oneway"]))
     feats.insert(0, "osmid", pr["osmid"].to_numpy())
-    out = attach_labels(feats[pr["in_study_area"].to_numpy()], esc)
+    feats = feats[pr["in_study_area"].to_numpy()]
+    # only an isolated node (no edges at all) could still give NaN here (0 / 0); none exist
+    # in the 50 study areas, so if one appears, stop rather than train on it silently
+    bad = feats[FEATURES].isna().any(axis=1)
+    if bad.any():
+        raise ValueError(f"{stem}: {int(bad.sum())} study-area nodes have a NaN feature "
+                         f"(e.g. osmid {int(feats.loc[bad, 'osmid'].iloc[0])})")
+    out = attach_labels(feats, esc)
     out.insert(0, "city", stem)
     for pct in (1, 5, 10):
-        out[f"trap_like_{pct}"] = trap_like(out["hard_trap"], out["escape_ratio"], pct)
+        out[f"trap_like_{pct}_percity"] = trap_like(out["hard_trap"], out["escape_ratio"], pct)
 
     out_dir = ROOT / "data" / "features"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -155,17 +169,37 @@ def run_city(name: str, state: str | None = None) -> pd.DataFrame:
     return out
 
 
+def run_all() -> pd.DataFrame:
+    """Every city in configs/cities.csv; returns one summary row per city."""
+    rows = []
+    for c in load_cities().itertuples():
+        df = run_city(c.city, c.state)
+        lab = df["trap_like_5_percity"]
+        rows.append({"stem": c.stem, "nodes": len(df), "usable": int(lab.notna().sum()),
+                     "hard_traps": int(df["hard_trap"].sum()), "dead_ends": int(df["dead_end"].sum()),
+                     "trap_like_5": int(lab.sum())})
+        print(f"{c.stem:<20} {len(df):>6} nodes  {rows[-1]['trap_like_5']:>4} trap-like (5%)")
+    return pd.DataFrame(rows)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--city", required=True)
-    p.add_argument("--state")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--city", help="city name as in configs/cities.csv")
+    g.add_argument("--all", action="store_true", help="run every city in configs/cities.csv")
+    p.add_argument("--state", help="two-letter state, needed only for duplicate names (Portland)")
     a = p.parse_args(argv)
+    if a.all:
+        s = run_all()
+        print(f"\n{len(s)} cities, {s['nodes'].sum()} study-area nodes, {s['usable'].sum()} usable, "
+              f"{s['hard_traps'].sum()} hard traps, {s['dead_ends'].sum()} dead ends")
+        return
     df = run_city(a.city, a.state)
-    lab = df["trap_like_5"]
+    lab = df["trap_like_5_percity"]
     print(f"study-area nodes: {len(df)}   usable (not skipped): {int(lab.notna().sum())}")
-    print(f"trap-like at 5%: {int(lab.sum())}  (1%: {int(df['trap_like_1'].sum())}, 10%: {int(df['trap_like_10'].sum())})")
+    print(f"trap-like at 5%: {int(lab.sum())}  (1%: {int(df['trap_like_1_percity'].sum())}, 10%: {int(df['trap_like_10_percity'].sum())})")
     print("\nmean feature value, trap-like vs not (5%):")
-    print(df.groupby("trap_like_5")[FEATURES].mean().T.round(2).to_string())
+    print(df.groupby("trap_like_5_percity")[FEATURES].mean().T.round(2).to_string())
 
 
 if __name__ == "__main__":
