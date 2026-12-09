@@ -179,3 +179,42 @@ python src/h2_figures.py              # outputs/figures/h2_*.png
 | `outputs/tables/pagerank_solver_check.csv` | Power iteration vs direct sparse solve, every city and damping factor |
 
 Labels never use PageRank. Detector directions are fixed in advance, and cities (not intersections) are the unit for CIs and paired tests. The write-up is in `report/pagerank_scc_h2.md`.
+
+## Ch12 escape ratio, H1 and H3
+
+| File | What it does |
+|---|---|
+| `src/escape.py` | Escape ratio ε(v): legal driving distance to the nearest exit divided by the same distance with every street two-way (two multi-source Dijkstra runs from the exits). ε = ∞ exactly for the hard traps; nodes within 200 m of an exit are skipped |
+| `src/escape_figures.py` | Escape-ratio histogram and map for one city |
+| `src/features.py` | The ten local features (within two hops) and the trap-like labels (hard trap, or ε in the top 1/5/10%) |
+| `src/h1_city_summary.py` | H1 table: one-way share and hard-to-leave share for each city |
+| `src/h1_figures.py` | H1 test (Spearman ρ across the 50 cities) and figure |
+| `src/perceptron.py` | Our own perceptron, plain and averaged, trained online with class weights |
+| `src/train.py` | H3 training: streaming linear SVM and two perceptrons, five folds of ten whole cities, ε cutoff and feature scaling set on the training cities only |
+| `src/evaluate.py` | H3 scoring with `src/detection.py` (as for H2): macro AUC with city-bootstrap CI, paired tests against the degree and best-single-feature baselines, breakdown by hard trap / detour-only and by distance |
+
+```bash
+python src/city_pagerank.py --all     # if data/pagerank is missing
+python src/escape.py --all            # data/escape/<stem>.parquet
+python src/features.py --all          # data/features/<stem>.parquet
+python src/h1_city_summary.py         # outputs/tables/h1_city_escape.csv
+python src/h1_figures.py              # outputs/tables/h1_{correlation,thirds}.csv + outputs/figures/h1_oneway_vs_escape.png
+python src/train.py                   # data/h3/scores_{1,5,10}.parquet + outputs/tables/h3_{folds,fold_info}.csv
+python src/evaluate.py                # outputs/tables/h3_*.csv + outputs/figures/h3_auc.png
+python src/escape_figures.py --city Boston
+```
+
+`python src/train.py --final-weights` and then `python src/evaluate.py --final-weights` reproduce the first H3 run, in which every model kept its last weights instead of the average. They write the same tables with a `_final_weights` suffix.
+
+| Output | Contents |
+|---|---|
+| `outputs/tables/h1_correlation.csv` | H1 test: Spearman ρ and p for the main measure (ε at or above the pooled 95th percentile) and the check (ε ≥ 1.5) |
+| `outputs/tables/h1_city_escape.csv`, `h1_thirds.csv` | Per-city H1 values, and the median city in each third by one-way share |
+| `outputs/tables/h3_verdict.csv` | H3 decision per label (trap-like 1/5/10%; 5% is the main label) |
+| `outputs/tables/h3_results.csv` | Every label x detector: macro AUC with CI, macro AP, pooled AUC / AP, precision / recall / F1 at a training-chosen cut |
+| `outputs/tables/h3_paired.csv` | Each model vs each baseline, paired by city: AUC difference, CI, wins/ties/losses, Wilcoxon p |
+| `outputs/tables/h3_breakdown.csv` | 5% label: hard traps vs detour-only positives, and results by distance from the city centre |
+| `outputs/tables/h3_city_auc.csv`, `h3_weights.csv` | Per-city AUC and AP, and the SVM weights averaged over folds |
+| `outputs/tables/h3_folds.csv`, `h3_fold_info.csv` | Test cities in each fold, and each fold's cutoff, class counts, class weights and F1 thresholds |
+
+Features are strictly local (within two hops) and never use SCC membership, ε, distance to an exit or to the centre, PageRank or amplification. Train and test are split by whole city, and nothing from a test city is used to set the cutoff, the scaling or the class weights. The write-up is the Member 3 section of the final report.
